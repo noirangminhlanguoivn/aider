@@ -4,6 +4,7 @@ import re
 import sys
 import threading
 import traceback
+import warnings
 import webbrowser
 from dataclasses import fields
 from pathlib import Path
@@ -519,6 +520,13 @@ def main(argv=None, input=None, output=None, force_git_root=None, return_coder=F
     if not args.verify_ssl:
         import httpx
 
+        warnings.warn(
+            (
+                "SSL verification is disabled (--no-verify-ssl). "
+                "Connections are vulnerable to man-in-the-middle attacks."
+            ),
+            stacklevel=1,
+        )
         os.environ["SSL_VERIFY"] = ""
         litellm._load_litellm()
         litellm._lazy_module.client_session = httpx.Client(verify=False)

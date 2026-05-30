@@ -4,6 +4,7 @@ import http.server
 import os
 import secrets
 import socketserver
+import stat
 import threading
 import time
 import webbrowser
@@ -361,9 +362,12 @@ def start_openrouter_oauth_flow(io, analytics):
         # Save the key to the oauth-keys.env file
         try:
             config_dir = os.path.expanduser("~/.aider")
-            os.makedirs(config_dir, exist_ok=True)
+            os.makedirs(config_dir, mode=0o700, exist_ok=True)
             key_file = os.path.join(config_dir, "oauth-keys.env")
-            with open(key_file, "a", encoding="utf-8") as f:
+            fd = os.open(
+                key_file, os.O_WRONLY | os.O_APPEND | os.O_CREAT, stat.S_IRUSR | stat.S_IWUSR
+            )
+            with os.fdopen(fd, "a", encoding="utf-8") as f:
                 f.write(f'OPENROUTER_API_KEY="{api_key}"\n')
 
             io.tool_warning("Aider will load the OpenRouter key automatically in future sessions.")

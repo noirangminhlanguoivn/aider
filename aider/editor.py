@@ -10,6 +10,7 @@ This module provides functionality to:
 
 import os
 import platform
+import shlex
 import subprocess
 import tempfile
 
@@ -129,9 +130,10 @@ def pipe_editor(input_data="", suffix=None, editor=None):
     """
     filepath = write_temp_file(input_data, suffix)
     command_str = discover_editor(editor)
-    command_str += " " + filepath
+    cmd = shlex.split(command_str)
+    cmd.append(filepath)
 
-    subprocess.call(command_str, shell=True)
+    subprocess.call(cmd)
     with open(filepath, "r") as f:
         output_data = f.read()
     try:
