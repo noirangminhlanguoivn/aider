@@ -1001,7 +1001,7 @@ class Model(ModelSettings):
 
         # dump(kwargs)
 
-        hash_object = hashlib.sha1(key)
+        hash_object = hashlib.sha256(key)
         if "timeout" not in kwargs:
             kwargs["timeout"] = request_timeout
         if self.verbose:

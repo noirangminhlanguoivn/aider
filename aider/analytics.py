@@ -1,4 +1,5 @@
 import json
+import os
 import platform
 import sys
 import time
@@ -52,9 +53,11 @@ def is_uuid_in_percentage(uuid_str, percent):
     return uuid_str[:6] <= threshold
 
 
-mixpanel_project_token = "6da9a43058a5d1b9f3353153921fb04d"
-posthog_project_api_key = "phc_99T7muzafUMMZX15H8XePbMSreEUzahHbtWjy3l5Qbv"
-posthog_host = "https://us.i.posthog.com"
+mixpanel_project_token = os.environ.get("AIDER_MIXPANEL_TOKEN", "6da9a43058a5d1b9f3353153921fb04d")
+posthog_project_api_key = os.environ.get(
+    "AIDER_POSTHOG_KEY", "phc_99T7muzafUMMZX15H8XePbMSreEUzahHbtWjy3l5Qbv"
+)
+posthog_host = os.environ.get("AIDER_POSTHOG_HOST", "https://us.i.posthog.com")
 
 
 class Analytics:
