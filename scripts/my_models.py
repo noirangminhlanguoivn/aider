@@ -5,9 +5,20 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 
-def collect_model_stats(n_lines=1000):
+def collect_model_stats(n_lines=1000, analytics_path=None):
     """Collect model usage statistics from the analytics file."""
-    analytics_path = Path.home() / ".aider" / "analytics.jsonl"
+    if analytics_path is None:
+        analytics_path = Path.home() / ".aider" / "analytics.jsonl"
+        if not analytics_path.exists():
+            analytics_path = (
+                Path(__file__).parent.parent
+                / "aider"
+                / "website"
+                / "assets"
+                / "sample-analytics.jsonl"
+            )
+    else:
+        analytics_path = Path(analytics_path)
     model_stats = defaultdict(int)
 
     with open(analytics_path) as f:
